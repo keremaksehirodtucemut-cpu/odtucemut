@@ -31,8 +31,8 @@
    sloganın çizgiyi delmesi. Ortalanmış şablon dizilimden bilinçli kaçınıldı. */
 .hero {
   position: relative; overflow: hidden;
-  min-height: 86svh; display: flex; align-items: center;
-  padding: 96px 0 96px;
+  min-height: 100svh; display: flex; align-items: center;
+  padding: 140px 0 96px;
   background:
     radial-gradient(120% 90% at 12% 8%, #1a7a24 0%, transparent 58%),
     linear-gradient(158deg, #0d4a15 0%, #12691c 46%, #0b3811 100%);
@@ -127,152 +127,6 @@
   animation: scrollDot 1.9s ease-in-out infinite;
 }
 @keyframes scrollDot { 0%,100% { transform: translateY(0); opacity: 1; } 55% { transform: translateY(10px); opacity: .25; } }
-
-
-/* ── YEP DUYURU BANDI (6 Aralık 2026'ya özel, etkinlik sonrası silinecek) ── */
-.yep-bant {
-  position: relative;
-  background: linear-gradient(140deg, #0f5a1c 0%, #137026 52%, #0c3d13 100%);
-  /* Band sayfanın en üstünde; sabit menünün altında kalmaması için üst boşluk */
-  padding: calc(var(--nav-height) + 54px) 0 64px;
-}
-/* Banttan kapağa yumuşak geçiş: sert yeşil-koyu sınırı kırılıyor */
-.yep-bant::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px;
-  background: linear-gradient(180deg, rgba(13,74,21,0) 0%, #0d4a15 100%);
-  pointer-events: none;
-}
-.yep-ic {
-  display: grid; grid-template-columns: 320px 1fr;
-  gap: 54px; align-items: center;
-}
-.yep-afis {
-  display: block; border-radius: 16px; overflow: hidden;
-  box-shadow: 0 26px 54px rgba(0,0,0,0.42);
-  transition: transform 0.3s ease;
-}
-.yep-afis img { width: 100%; height: auto; display: block; }
-.yep-afis:hover { transform: translateY(-5px); }
-
-.yep-etiket {
-  display: inline-block;
-  background: var(--accent); color: #0b3311;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px; font-weight: 800;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 8px 18px; border-radius: 50px; margin-bottom: 18px;
-}
-.yep-metin h2 {
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(32px, 4.2vw, 52px); font-weight: 800;
-  line-height: 1.05; letter-spacing: -0.02em; color: #fff;
-  margin-bottom: 10px;
-}
-.yep-alt {
-  font-size: clamp(15px, 1.5vw, 18px); color: rgba(255,255,255,0.8);
-  font-weight: 300; margin-bottom: 22px;
-}
-.yep-bilgi { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 26px; }
-.yep-bilgi span {
-  display: flex; align-items: center; gap: 9px;
-  font-size: 15px; font-weight: 600; color: #fff;
-}
-.yep-bilgi svg { width: 17px; height: 17px; flex-shrink: 0; color: var(--accent); }
-
-/* Geri sayım */
-.yep-sayac { display: flex; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
-.yep-kutu {
-  min-width: 78px; padding: 14px 10px; text-align: center;
-  background: rgba(0,0,0,0.26);
-  border: 1px solid rgba(255,255,255,0.14);
-  border-radius: 12px;
-}
-.yep-kutu strong {
-  display: block; font-family: 'Outfit', sans-serif;
-  font-size: 30px; font-weight: 800; color: #fff; line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-.yep-kutu span {
-  display: block; margin-top: 6px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em;
-  text-transform: uppercase; color: rgba(255,255,255,0.6);
-}
-.yep-bugun {
-  font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 700;
-  color: var(--accent); margin-bottom: 26px;
-}
-.yep-bugun[hidden] { display: none; }
-
-.yep-bilet {
-  display: inline-flex; align-items: center; gap: 11px;
-  background: #fff; color: #0b3311;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 16px; font-weight: 800; letter-spacing: 0.02em;
-  padding: 18px 42px; border-radius: 6px;
-  box-shadow: 0 14px 32px rgba(0,0,0,0.3);
-  transition: all 0.28s cubic-bezier(.22,.75,.28,1);
-}
-a.yep-bilet, a.yep-bilet:visited, a.yep-bilet:hover, a.yep-bilet:active { color: #0b3311; }
-.yep-bilet span { transition: transform 0.28s ease; }
-.yep-bilet:hover {
-  background: var(--accent); transform: translateY(-3px);
-  box-shadow: 0 0 0 4px rgba(187,247,208,0.25), 0 20px 42px rgba(0,0,0,0.38);
-}
-.yep-bilet:hover span { transform: translateX(5px); }
-
-@media (max-width: 900px) {
-  .yep-bant { padding: calc(var(--nav-height) + 30px) 0 44px; }
-  .yep-bant::after { height: 80px; }
-  .yep-ic { grid-template-columns: 1fr; gap: 28px; }
-  .yep-afis { max-width: 260px; margin: 0 auto; }
-  .yep-metin { text-align: center; }
-  .yep-bilgi { justify-content: center; gap: 18px; margin-bottom: 22px; }
-  .yep-sayac { justify-content: center; gap: 9px; margin-bottom: 24px; }
-  .yep-kutu { min-width: 68px; padding: 12px 8px; }
-  .yep-kutu strong { font-size: 25px; }
-  .yep-bilet { width: 100%; justify-content: center; padding: 17px 24px; font-size: 15px; }
-}
-
-
-/* ── MARKA BLOĞU ──
-   Kapak (.hero) kaldırıldı; logo, slogan ve bağlantılar sayfanın koyu
-   zemini üzerinde bu blokta duruyor. Eski .hero kuralları artık
-   kullanılmıyor ama bir şeyi bozmasın diye silinmedi. */
-.marka { padding: 86px 0 78px; }
-.marka-ic { display: flex; flex-direction: column; align-items: flex-start; }
-.marka-logo {
-  width: clamp(92px, 9vw, 128px); height: auto; margin-bottom: 4px;
-  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.4));
-}
-.marka .hero-rule { color: #fff; margin: 34px 0 30px; align-self: stretch; }
-/* Yatay lockup: işaret solda, topluluk adı sağında */
-.marka-lockup { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 38px); }
-.marka-ad {
-  display: flex; flex-direction: column;
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(24px, 3.6vw, 46px);
-  font-weight: 800; line-height: 1.12;
-  letter-spacing: -0.025em; text-transform: uppercase; color: #fff;
-}
-.marka-ad .ad-sm {
-  font-weight: 400; letter-spacing: 0.16em;
-  font-size: 0.42em; margin-bottom: 0.34em; opacity: 0.88;
-}
-/* Slogan ortada dursun: dış çizgiler esner, kelime aralarındaki çizgiler sabit */
-.marka .hero-rule span + span::before { flex: 0 0 auto; width: 34px; min-width: 0; }
-
-.marka .hero-baglantilar { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-
-@media (max-width: 900px) {
-  .marka { padding: 54px 0 46px; }
-  .marka-logo { width: 78px; }
-  .marka-lockup { gap: 15px; }
-  .marka-ad { font-size: 22px; }
-  .marka .hero-rule span + span::before { width: 18px; }
-  .marka .hero-rule { margin: 24px 0 24px; font-size: 10px; letter-spacing: 0.13em; }
-  .marka .hero-rule span { padding: 0 9px; }
-}
 
 /* STANDART BÖLÜMLER */
 .section-main { padding-top: 120px; padding-bottom: 80px; text-align: center; }
@@ -405,84 +259,50 @@ a.yep-bilet, a.yep-bilet:visited, a.yep-bilet:hover, a.yep-bilet:active { color:
 </header>
  
 <!-- 1. HERO ALANI -->
-<!-- =====================================================================
-     YEP DUYURU BANDI — 6 Aralık 2026 etkinliğine özel.
-     Etkinlik geçtikten sonra bu <section> bloğunu ve altındaki
-     <script> etiketini silmek yeterli; CSS'i de "YEP DUYURU BANDI"
-     yorumundan itibaren kaldırabilirsin.
-     ===================================================================== -->
-<section class="yep-bant" id="yep">
-  <div class="container yep-ic">
+<section class="hero">
+  <!-- Marka bannerındaki akan kontur çizgileri -->
+  <svg class="hero-lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5">
+      <path d="M-60 190 C 260 100, 520 280, 800 195 S 1280 70, 1520 175"/>
+      <path d="M-60 252 C 250 162, 530 342, 810 254 S 1290 130, 1520 234"/>
+      <path d="M-60 316 C 240 228, 540 404, 820 314 S 1300 190, 1520 294"/>
+      <path d="M-60 384 C 230 296, 550 468, 830 378 S 1310 254, 1520 358"/>
+      <path d="M-60 456 C 220 368, 560 536, 840 446 S 1320 322, 1520 426"/>
+      <path d="M-60 532 C 210 444, 570 608, 850 518 S 1330 394, 1520 498"/>
+      <path d="M-60 612 C 200 524, 580 684, 860 594 S 1340 470, 1520 574"/>
+      <path d="M-60 696 C 190 608, 590 764, 870 674 S 1350 550, 1520 654"/>
+      <path d="M-60 784 C 180 696, 600 846, 880 756 S 1360 632, 1520 736"/>
+    </g>
+  </svg>
+  <!-- İnce doku: düz zeminin dijital/yapay görünmesini kırar -->
+  <svg class="hero-grain" aria-hidden="true">
+    <filter id="hg"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/></filter>
+    <rect width="100%" height="100%" filter="url(#hg)"/>
+  </svg>
 
-    <a href="https://www.biletimgo.com/etkinlik/yesil-perspektif-yep-33687"
-       target="_blank" rel="noopener" class="yep-afis" aria-label="Yeşil Perspektif biletleri">
-      <img src="yep-duyuru.jpg" alt="Yeşil Perspektif (YEP) — 6 Aralık, ODTÜ KKM" loading="lazy" decoding="async">
-    </a>
-
-    <div class="yep-metin">
-      <span class="yep-etiket">Biletler satışta</span>
-      <h2>Yeşil Perspektif</h2>
-      <p class="yep-alt">İlham veren konuşmaların yeni nesil hali.</p>
-
-      <div class="yep-bilgi">
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          6 Aralık
-        </span>
-        <span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-          ODTÜ KKM
-        </span>
-      </div>
-
-      <!-- Geri sayım -->
-      <div class="yep-sayac" id="yep-sayac" aria-live="polite">
-        <div class="yep-kutu"><strong data-sayac="gun">--</strong><span>gün</span></div>
-        <div class="yep-kutu"><strong data-sayac="saat">--</strong><span>saat</span></div>
-        <div class="yep-kutu"><strong data-sayac="dakika">--</strong><span>dakika</span></div>
-        <div class="yep-kutu"><strong data-sayac="saniye">--</strong><span>saniye</span></div>
-      </div>
-      <p class="yep-bugun" id="yep-bugun" hidden>Bugün! Görüşmek üzere.</p>
-
-      <a href="https://www.biletimgo.com/etkinlik/yesil-perspektif-yep-33687"
-         target="_blank" rel="noopener" class="yep-bilet">
-        Bilet Al
-        <span aria-hidden="true">→</span>
-      </a>
-    </div>
-
-  </div>
-</section>
-
-
- 
-
-
-<!-- MARKA BLOĞU — kapak çözüldü, içeriği buraya taşındı -->
-<section class="marka">
-  <div class="container marka-ic">
-    <div class="marka-lockup">
-      <img class="marka-logo" src="logo-mark.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-      <h1 class="marka-ad">
-        <span class="ad-sm">ODTÜ</span>
+  <div class="container hero-inner">
+    <div class="hero-lockup rise" style="--d:.05s">
+      <img class="hero-mark" src="logo-mark.png" alt="ODTÜ Çevre Mühendisliği Topluluğu">
+      <h1 class="hero-wordmark">
+        <span class="wm-sm">ODTÜ</span>
         <span>Çevre</span>
         <span>Mühendisliği</span>
         <span>Topluluğu</span>
       </h1>
     </div>
 
-    <div class="hero-rule">
+    <div class="hero-rule rise" style="--d:.18s">
       <span>Innovate</span><span>Connect</span><span>Sustain</span>
     </div>
 
     <div class="hero-baglantilar">
-      <a href="https://cevreningelecegi.com" target="_blank" rel="noopener" class="hero-summit">
+      <a href="https://cevreningelecegi.com" target="_blank" rel="noopener" class="hero-summit rise" style="--d:.4s">
         <span class="hero-summit-yil">Her yıl</span>
         Çevrenin Geleceği Zirvesi
         <span class="hero-summit-ok" aria-hidden="true">→</span>
       </a>
 
-      <a href="https://chat.whatsapp.com/KnRpoFLcWtWFrwlEUwEGNj?mode=gi_t" target="_blank" rel="noopener" class="hero-summit">
+      <a href="https://chat.whatsapp.com/KnRpoFLcWtWFrwlEUwEGNj?mode=gi_t" target="_blank" rel="noopener" class="hero-summit rise" style="--d:.5s">
         <span class="hero-summit-yil" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37s-1.04 1.02-1.04 2.48 1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.02h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.83 2.41a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23z"/></svg>
         </span>
@@ -491,8 +311,11 @@ a.yep-bilet, a.yep-bilet:visited, a.yep-bilet:hover, a.yep-bilet:active { color:
       </a>
     </div>
   </div>
-</section>
 
+  <a href="#hakkimizda" class="hero-scroll" aria-label="Aşağı kaydır"><span></span></a>
+</section>
+<script>document.currentScript.previousElementSibling.classList.add('anim');</script>
+ 
 <!-- 2. ODTÜ ÇEMÜT BİZ KİMİZ -->
 <section id="hakkimizda" class="section-main container">
 <h2 class="section-title">ODTÜ Çevre Mühendisliği Topluluğu</h2>
@@ -682,41 +505,5 @@ carousel.scrollLeft = scrollLeft - walk;
     });
 </script>
 <script src="script.js"></script>
-
-<script>
-/* YEP geri sayımı — 6 Aralık 2026. Etkinlik sonrası bu blok silinebilir. */
-(function () {
-  var hedef = new Date(2026, 11, 6, 10, 0, 0);  // 6 Aralık 2026, 10:00 (ay 0'dan başlar: 11 = Aralık)
-  var sayac = document.getElementById('yep-sayac');
-  var bugun = document.getElementById('yep-bugun');
-  if (!sayac) return;
-
-  var alanlar = {};
-  ['gun','saat','dakika','saniye'].forEach(function (k) {
-    alanlar[k] = sayac.querySelector('[data-sayac="' + k + '"]');
-  });
-
-  function iki(n) { return n < 10 ? '0' + n : '' + n; }
-
-  function guncelle() {
-    var fark = hedef - new Date();
-    if (fark <= 0) {
-      sayac.hidden = true;
-      if (bugun) bugun.hidden = false;
-      clearInterval(zamanlayici);
-      return;
-    }
-    var sn = Math.floor(fark / 1000);
-    alanlar.gun.textContent     = Math.floor(sn / 86400);
-    alanlar.saat.textContent    = iki(Math.floor(sn % 86400 / 3600));
-    alanlar.dakika.textContent  = iki(Math.floor(sn % 3600 / 60));
-    alanlar.saniye.textContent  = iki(sn % 60);
-  }
-
-  guncelle();
-  var zamanlayici = setInterval(guncelle, 1000);
-})();
-</script>
-
 </body>
 </html>
