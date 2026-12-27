@@ -108,23 +108,35 @@
 .logo-ivme img { max-width: 56%; }
 
 .yaklasan-govde { padding: 28px 30px 30px; flex: 1; display: flex; flex-direction: column; }
+/* Üst satır: etkinlik adı solda, tarih ve mekân sağ üstte küçük punto.
+   Alt alta dizilince ad, tarih ve mekân birbirine yapışmış görünüyordu. */
+.yaklasan-ust {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 26px; margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+.yaklasan-ust h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 27px; font-weight: 700; line-height: 1.15;
+  margin: 0; color: var(--text-main);
+}
+.yaklasan-meta {
+  display: flex; flex-direction: column; gap: 6px;
+  /* Mekân adı kendi satırlarında kalsın: sarma <br> ile kurgulanıyor,
+     tarayıcı kendiliğinden bölünce "Kemal Kurdaş Ana Salonu" dörde
+     ayrılıyordu. Yer dar kaldığında alttaki sorgu meta'yı alt satıra alır. */
+  text-align: right; flex: 0 0 auto; white-space: nowrap;
+  padding-top: 4px;
+}
 .yaklasan-tarih {
   font-family: 'Inter', sans-serif;
-  font-size: 12px; font-weight: 700; letter-spacing: 2px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1.6px;
   text-transform: uppercase; color: var(--accent);
-  margin-bottom: 18px;
 }
-.yaklasan-govde h2 {
-  font-family: 'Outfit', sans-serif;
-  font-size: 26px; font-weight: 700; line-height: 1.2;
-  margin-bottom: 16px; color: var(--text-main);
-}
-/* Mekân satırı hem başlıktan hem açıklamadan ayrılsın; ikisine de yapışıyordu */
 .yaklasan-yer {
-  font-size: 13.5px; color: var(--text-main);
-  font-weight: 500; line-height: 1.6;
-  opacity: 0.88; margin-bottom: 20px;
-  padding-left: 13px; border-left: 2px solid rgba(187,247,208,0.45);
+  font-size: 12px; color: var(--text-muted);
+  font-weight: 500; line-height: 1.55;
 }
 .yaklasan-govde p { margin: 0; }
 /* flex:1 yalnızca açıklamada olmalı; tüm <p>'lere verilince tarih satırı da
@@ -192,6 +204,16 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
   .yaklasan-grid { grid-template-columns: 1fr; gap: 20px; margin-bottom: 64px; }
   .yaklasan-logo { aspect-ratio: 16 / 6; }
 }
+/* Kart iki sütunken (861px üstü) gövde ~360px'e kadar düşüyor; tarih ve
+   mekân sağda durmaya yer bulamıyor. 1150px altında başlığın altına iner. */
+@media (max-width: 1150px) {
+  .yaklasan-ust {
+    flex-direction: column; gap: 10px;
+    padding-bottom: 15px; margin-bottom: 18px;
+  }
+  .yaklasan-meta { text-align: left; white-space: normal; padding-top: 0; }
+}
+
 @media (max-width: 560px) {
   .page-hero { padding-top: 130px; padding-bottom: 40px; }
   .page-hero p { font-size: 15px; line-height: 1.7; }
@@ -199,7 +221,7 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
   .gecmis-metin h3 { font-size: 17px; }
   .gecmis-metin p { font-size: 13.5px; }
   .yaklasan-govde { padding: 24px 22px 26px; }
-  .yaklasan-govde h2 { font-size: 22px; }
+  .yaklasan-ust h2 { font-size: 22px; }
 }
 </style>
 </head>
@@ -259,9 +281,13 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
           <img src="ivme-logo.png" alt="İVME">
         </div>
         <div class="yaklasan-govde">
-          <p class="yaklasan-tarih">Şubat 2027</p>
-          <h2>İVME</h2>
-          <p class="yaklasan-yer">ODTÜ Kültür ve Kongre Merkezi &middot; A Salonu</p>
+          <div class="yaklasan-ust">
+            <h2>İVME</h2>
+            <div class="yaklasan-meta">
+              <span class="yaklasan-tarih">Şubat 2027</span>
+              <span class="yaklasan-yer">ODTÜ Kültür ve Kongre Merkezi<br>A Salonu</span>
+            </div>
+          </div>
           <p class="yaklasan-aciklama">Enerji, ulaşım ve yeşil teknolojinin kesiştiği noktaya odaklanan etkinliğimiz.
              Elektrikli mobiliteden yenilenebilir enerjiye uzanan dönüşümü, sektörün içinden
              isimlerle konuşuyoruz. Program ve başvuru detayları yakında duyurulacak.</p>
@@ -273,9 +299,13 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
           <img src="cg-logo.png" alt="Çevrenin Geleceği Zirvesi">
         </div>
         <div class="yaklasan-govde">
-          <p class="yaklasan-tarih">Mayıs 2027</p>
-          <h2>2. Çevrenin Geleceği Zirvesi</h2>
-          <p class="yaklasan-yer">ODTÜ Kültür ve Kongre Merkezi &middot; Kemal Kurdaş Ana Salonu</p>
+          <div class="yaklasan-ust">
+            <h2>2. Çevrenin Geleceği Zirvesi</h2>
+            <div class="yaklasan-meta">
+              <span class="yaklasan-tarih">Mayıs 2027</span>
+              <span class="yaklasan-yer">ODTÜ Kültür ve Kongre Merkezi<br>Kemal Kurdaş Ana Salonu</span>
+            </div>
+          </div>
           <p class="yaklasan-aciklama">Türkiye'nin ilk yapay zekâ destekli sürdürülebilirlik zirvesi. Sektörün öncü
              kurumlarını ve alanında uzman isimleri 1000'i aşkın üniversite öğrencisiyle
              bir araya getiriyoruz.</p>
@@ -297,7 +327,27 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
         </div>
         <div class="gecmis-metin">
           <h3>Yeşil Perspektif (YEP)</h3>
-          <p>Sürdürülebilirliğe farklı disiplinlerin penceresinden bakan konuşma serimiz. 6 Aralık 2026'da ODTÜ KKM A Salonu'nda alanında deneyimli konuklarımızı ağırladık. Etkinlikten kareler <a href="/galeri">galeri sayfamızda</a>.</p>
+          <p>Sürdürülebilirliğe farklı disiplinlerin penceresinden bakan konuşma serimiz. 6 Aralık 2026'da ODTÜ KKM A Salonu'nda alanında deneyimli konuklarımızı ağırladık. Etkinlikten kareler <a href="/galeri?e=yep">galeri sayfamızda</a>.</p>
+        </div>
+      </article>
+
+      <article class="gecmis-satir">
+        <div class="gecmis-gorsel">
+          <img src="sandvic.jpg" alt="Sandviç Workshop afişi" loading="lazy">
+        </div>
+        <div class="gecmis-metin">
+          <h3>Sandviç Workshop</h3>
+          <p>Bir sandviççinin mutfağında geçen atölye. 20 Kasım'da şefin anlatımıyla malzeme seçimini, dengeyi ve sunumu konuştuk; herkes kendi sandviçini hazırladı. Etkinlikten kareler <a href="/galeri?e=sandvic">galeri sayfamızda</a>.</p>
+        </div>
+      </article>
+
+      <article class="gecmis-satir">
+        <div class="gecmis-gorsel">
+          <img src="teknikgezi.jpg" alt="Teknik Gezi afişi" loading="lazy">
+        </div>
+        <div class="gecmis-metin">
+          <h3>Teknik Gezi</h3>
+          <p>4 Kasım'da Ankara Merkezi Atıksu Arıtma Tesisi'ni gezdik. Ön arıtmadan çamur işlemeye kadar süreci tesis mühendisleriyle sahada adım adım izledik; derste gördüğümüz ünitelerin gerçek ölçeğini yerinde gördük. Etkinlikten kareler <a href="/galeri?e=teknikgezi">galeri sayfamızda</a>.</p>
         </div>
       </article>
 
@@ -307,7 +357,7 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
         </div>
         <div class="gecmis-metin">
           <h3>EcoQuest</h3>
-          <p>Üyelerimizin kaynaşması için kurguladığımız takım oyunu. Stadyuma yayılan görevleri çözerken hem yarışıyor hem tanışıyorsunuz. Etkinlikten kareler <a href="/galeri">galeri sayfamızda</a>.</p>
+          <p>Üyelerimizin kaynaşması için kurguladığımız takım oyunu. Stadyuma yayılan görevleri çözerken hem yarışıyor hem tanışıyorsunuz. Etkinlikten kareler <a href="/galeri?e=ecoquest">galeri sayfamızda</a>.</p>
         </div>
       </article>
 
@@ -317,7 +367,7 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
         </div>
         <div class="gecmis-metin">
           <h3>Tanışma Toplantısı</h3>
-          <p>Dönemin ilk buluşması. Topluluğu, komiteleri ve yıl boyunca yapacaklarımızı anlatıyoruz; merak ettiklerinizi soruyor, topluluğumuzla tanışıyorsunuz. Etkinlikten kareler <a href="/galeri">galeri sayfamızda</a>.</p>
+          <p>Dönemin ilk buluşması. Topluluğu, komiteleri ve yıl boyunca yapacaklarımızı anlatıyoruz; merak ettiklerinizi soruyor, topluluğumuzla tanışıyorsunuz. Etkinlikten kareler <a href="/galeri?e=tanisma">galeri sayfamızda</a>.</p>
         </div>
       </article>
 
@@ -367,7 +417,7 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
         </div>
         <div class="gecmis-metin">
           <h3>Enves Meet-Up</h3>
-          <p>Üyelerimizin bir araya gelip kaynaştığı sosyal buluşma. İnteraktif oyunlar ve karaoke ile hem enerjimizi yeniliyor hem de topluluk içi bağı güçlendiriyoruz.</p>
+          <p>Üyelerimizin bir araya gelip kaynaştığı sosyal buluşma. İnteraktif oyunlar ve karaoke ile hem enerjimizi yeniliyor hem de topluluk içi bağı güçlendiriyoruz. Etkinlikten kareler <a href="/galeri?e=enves">galeri sayfamızda</a>.</p>
         </div>
       </article>
 

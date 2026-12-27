@@ -44,6 +44,34 @@
 /* ── GALERİ ── */
 .galeri-section { padding: 20px 0 120px; }
 
+/* ── FİLTRE ŞERİDİ ──
+   Yalnızca adrese ?e=<etkinlik> eklendiğinde görünür; sayfada seçim
+   kutusu yok, bağlantı doğrudan ilgili etkinliğin karelerini açıyor. */
+.galeri-filtre {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 14px;
+  margin: 0 0 34px; padding: 15px 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(187,247,208,0.3);
+  border-radius: 12px;
+}
+.galeri-filtre strong {
+  font-family: 'Space Grotesk', 'Outfit', sans-serif;
+  font-size: 17px; font-weight: 500; color: var(--text-main);
+}
+.galeri-filtre span { font-size: 13.5px; color: var(--text-muted); margin-left: 9px; }
+a.galeri-filtre-sifirla, a.galeri-filtre-sifirla:visited {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px; font-weight: 600; color: var(--accent);
+  text-decoration: none; white-space: nowrap;
+  border-bottom: 1px solid rgba(187,247,208,0.4); padding-bottom: 2px;
+}
+a.galeri-filtre-sifirla:hover { color: #fff; border-color: #fff; }
+@media (max-width: 560px) {
+  .galeri-filtre { margin-bottom: 24px; padding: 13px 16px; }
+  .galeri-filtre strong { font-size: 15px; }
+}
+
 /* Duvar örgüsü düzen: dikey ve yatay fotoğraflar birlikte güzel otursun */
 .galeri-grid {
   columns: 3;
@@ -187,141 +215,218 @@
          2. Aşağıdaki <figure> bloğunu kopyala, src ve açıklamayı değiştir
          Açıklama istemiyorsan <figcaption> satırını silebilirsin.
          ===================================================================== -->
+    <div class="galeri-filtre" id="galeri-filtre" hidden>
+      <div><strong id="filtre-ad"></strong><span id="filtre-sayi"></span></div>
+      <a class="galeri-filtre-sifirla" href="/galeri">Tüm galeriyi gör &rarr;</a>
+    </div>
+
     <div class="galeri-grid" id="galeri-grid">
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="yep">
         <img src="galeri-foto/yep-1.jpg" alt="Yeşil Perspektif açılışında küpe dokunan ekip üyeleri" loading="lazy" decoding="async">
         <figcaption>Yeşil Perspektif (YEP)</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="yep">
         <img src="galeri-foto/yep-2.jpg" alt="Sahnede gerçekleşen Yeşil Perspektif söyleşisi" loading="lazy" decoding="async">
         <figcaption>Yeşil Perspektif (YEP)</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="yep">
         <img src="galeri-foto/yep-3.jpg" alt="Yeşil Perspektif organizasyon ekibi sahnede" loading="lazy" decoding="async">
         <figcaption>Yeşil Perspektif (YEP)</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="yep">
         <img src="galeri-foto/yep-4.jpg" alt="Etkinlik sonunda ÇEMÜT ekibinin toplu fotoğrafı" loading="lazy" decoding="async">
         <figcaption>Yeşil Perspektif (YEP)</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="yep">
         <img src="galeri-foto/yep-5.jpg" alt="Yönetim kurulumuz Yeşil Perspektif sahnesinde" loading="lazy" decoding="async">
         <figcaption>Yeşil Perspektif (YEP)</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="yep">
         <img src="galeri-foto/yep-6.jpg" alt="ODTÜ KKM A Salonu'nda Yeşil Perspektif oturumu" loading="lazy" decoding="async">
         <figcaption>Yeşil Perspektif (YEP)</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="sandvic">
+        <img src="galeri-foto/sandvic-1.jpg" alt="Şefin sandviç hazırlayışını izleyen katılımcılar" loading="lazy" decoding="async">
+        <figcaption>Sandviç Workshop</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="teknikgezi">
+        <img src="galeri-foto/teknikgezi-1.jpg" alt="Ankara Merkezi Atıksu Arıtma Tesisi önünde topluluk fotoğrafı" loading="lazy" decoding="async">
+        <figcaption>Teknik Gezi</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="sandvic">
+        <img src="galeri-foto/sandvic-2.jpg" alt="Sandviç hazırlama atölyesinde tezgâh başı anlatım" loading="lazy" decoding="async">
+        <figcaption>Sandviç Workshop</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="teknikgezi">
+        <img src="galeri-foto/teknikgezi-2.jpg" alt="Yuvarlak çöktürme havuzunun başında tesis görevlisinin anlatımı" loading="lazy" decoding="async">
+        <figcaption>Teknik Gezi</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="sandvic">
+        <img src="galeri-foto/sandvic-3.jpg" alt="Atölye sonrası birlikte yenen sandviçler" loading="lazy" decoding="async">
+        <figcaption>Sandviç Workshop</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="teknikgezi">
+        <img src="galeri-foto/teknikgezi-3.jpg" alt="Boşaltılmış çöktürme havuzunun yakından incelenmesi" loading="lazy" decoding="async">
+        <figcaption>Teknik Gezi</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="sandvic">
+        <img src="galeri-foto/sandvic-4.jpg" alt="Atölyede hazırlanan sandviçlerle iki üyemiz" loading="lazy" decoding="async">
+        <figcaption>Sandviç Workshop</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="teknikgezi">
+        <img src="galeri-foto/teknikgezi-4.jpg" alt="Tesis maketi başında yapılan süreç anlatımı" loading="lazy" decoding="async">
+        <figcaption>Teknik Gezi</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="sandvic">
+        <img src="galeri-foto/sandvic-5.jpg" alt="Atölyenin kahve bölümünde demlenen içecekler" loading="lazy" decoding="async">
+        <figcaption>Sandviç Workshop</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="teknikgezi">
+        <img src="galeri-foto/teknikgezi-5.jpg" alt="Arıtma ünitelerinin sahada tanıtılması" loading="lazy" decoding="async">
+        <figcaption>Teknik Gezi</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="sandvic">
+        <img src="galeri-foto/sandvic-6.jpg" alt="Atölye mekânının akşam görünümü" loading="lazy" decoding="async">
+        <figcaption>Sandviç Workshop</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="teknikgezi">
+        <img src="galeri-foto/teknikgezi-6.jpg" alt="Gezi dönüşü birlikte yenen öğle yemeği" loading="lazy" decoding="async">
+        <figcaption>Teknik Gezi</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="teknikgezi">
+        <img src="galeri-foto/teknikgezi-7.jpg" alt="Yemek masasında sohbet eden katılımcılar" loading="lazy" decoding="async">
+        <figcaption>Teknik Gezi</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="teknikgezi">
+        <img src="galeri-foto/teknikgezi-8.jpg" alt="Gezi ekibinin yemek molası" loading="lazy" decoding="async">
+        <figcaption>Teknik Gezi</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="teknikgezi">
+        <img src="galeri-foto/teknikgezi-9.jpg" alt="Uzun masada toplanan topluluk üyeleri" loading="lazy" decoding="async">
+        <figcaption>Teknik Gezi</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="ecoquest">
         <img src="galeri-foto/ecoquest-1.jpg" alt="Parkur başlamadan önce sahada toplanan katılımcılar" loading="lazy" decoding="async">
         <figcaption>EcoQuest</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="ecoquest">
         <img src="galeri-foto/ecoquest-3.jpg" alt="Etkinlik alanındaki sponsor standı" loading="lazy" decoding="async">
         <figcaption>EcoQuest</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="ecoquest">
         <img src="galeri-foto/ecoquest-5.jpg" alt="Katılımcılara ikram dağıtımı" loading="lazy" decoding="async">
         <figcaption>EcoQuest</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="ecoquest">
         <img src="galeri-foto/ecoquest-2.jpg" alt="Sahaya kurulan parkur ve katılımcılar" loading="lazy" decoding="async">
         <figcaption>EcoQuest</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="ecoquest">
         <img src="galeri-foto/ecoquest-4.jpg" alt="Standdaki sürüş simülatörü" loading="lazy" decoding="async">
         <figcaption>EcoQuest</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="ecoquest">
         <img src="galeri-foto/ecoquest-6.jpg" alt="Dereceye girenlere ödül takdimi" loading="lazy" decoding="async">
         <figcaption>EcoQuest</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="ecoquest">
         <img src="galeri-foto/ecoquest-7.jpg" alt="Madalyalarıyla kazanan takım" loading="lazy" decoding="async">
         <figcaption>EcoQuest</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="ecoquest">
         <img src="galeri-foto/ecoquest-8.jpg" alt="Dereceye giren katılımcılar" loading="lazy" decoding="async">
         <figcaption>EcoQuest</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="ecoquest">
         <img src="galeri-foto/ecoquest-9.jpg" alt="Etkinlik sonunda toplu fotoğraf" loading="lazy" decoding="async">
         <figcaption>EcoQuest</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="ecoquest">
         <img src="galeri-foto/ecoquest-10.jpg" alt="EcoQuest katılımcıları ve ekibimiz" loading="lazy" decoding="async">
         <figcaption>EcoQuest</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="tanisma">
         <img src="galeri-foto/tanisma-1.jpg" alt="Dolu amfide tanışma toplantısı" loading="lazy" decoding="async">
         <figcaption>Tanışma Toplantısı</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="tanisma">
         <img src="galeri-foto/tanisma-2.jpg" alt="Toplantı sonrası topluluk buluşması" loading="lazy" decoding="async">
         <figcaption>Tanışma Toplantısı Afteri</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="toplanti">
         <img src="galeri-foto/toplanti-1.jpg" alt="Komitelerimizin haftalık toplantısı" loading="lazy" decoding="async">
         <figcaption>Haftalık Toplantımız</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="tanitim">
         <img src="hakkimizda-foto.jpg" alt="ODTÜ ÇEMÜT ekibi tanıtım günlerinde" loading="lazy" decoding="async">
         <figcaption>Topluluk Tanıtım Günleri 26/27</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="tanitim">
         <img src="galeri-foto/oryantasyon-4.jpg" alt="Standımızda maskotla poz veren ekibimiz" loading="lazy" decoding="async">
         <figcaption>Topluluk Tanıtım Günleri 26/27</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="tanitim">
         <img src="galeri-foto/oryantasyon-1.jpg" alt="Standımızın önünde ÇEMÜT ekibi" loading="lazy" decoding="async">
         <figcaption>Topluluk Tanıtım Günleri 26/27</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="tanitim">
         <img src="galeri-foto/oryantasyon-3.jpg" alt="Standımızdaki ikram masası" loading="lazy" decoding="async">
         <figcaption>Topluluk Tanıtım Günleri 26/27</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="tanitim">
         <img src="galeri-foto/oryantasyon-2.jpg" alt="Tanıtım günlerinde stand alanı" loading="lazy" decoding="async">
         <figcaption>Topluluk Tanıtım Günleri 26/27</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="cg">
         <img src="galeri-foto/zirve-1.jpg" alt="Çevrenin Geleceği Zirvesi açılışı" loading="lazy" decoding="async">
         <figcaption>Çevrenin Geleceği Zirvesi</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="cg">
         <img src="galeri-foto/zirve-3.jpg" alt="GAMA Enerji sunumu" loading="lazy" decoding="async">
         <figcaption>Çevrenin Geleceği Zirvesi</figcaption>
       </figure>
 
-      <figure class="galeri-item">
+      <figure class="galeri-item" data-etkinlik="cg">
         <img src="galeri-foto/zirve-2.jpg" alt="Sürdürülebilirlik oturumu" loading="lazy" decoding="async">
         <figcaption>Çevrenin Geleceği Zirvesi</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="enves">
+        <img src="galeri-foto/enves-1.jpg" alt="ENVES meet-up’ta topluluk fotoğrafı" loading="lazy" decoding="async">
+        <figcaption>ENVES Meet-up</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="enves">
+        <img src="galeri-foto/enves-2.jpg" alt="Meet-up’ın karaoke bölümü" loading="lazy" decoding="async">
+        <figcaption>ENVES Meet-up</figcaption>
+      </figure>
+      <figure class="galeri-item" data-etkinlik="enves">
+        <img src="galeri-foto/enves-3.jpg" alt="Meet-up’ta oyun masaları" loading="lazy" decoding="async">
+        <figcaption>ENVES Meet-up</figcaption>
       </figure>
 
     </div>
@@ -402,7 +507,29 @@
 (function () {
   var kutu = document.getElementById('lightbox');
   var gorsel = document.getElementById('lb-gorsel');
-  var fotolar = [].slice.call(document.querySelectorAll('.galeri-item img'));
+  var hepsi = [].slice.call(document.querySelectorAll('.galeri-item'));
+
+  /* Adresteki ?e=<etkinlik> yalnızca o etkinliğin karelerini bırakır.
+     Etkinlikler sayfasındaki "etkinlikten kareler" bağlantıları buraya
+     geliyor; aksi hâlde kullanıcı 45 fotoğrafın içinde arıyordu. */
+  var secili = new URLSearchParams(location.search).get('e');
+  if (secili) {
+    var eslesen = hepsi.filter(function (f) { return f.dataset.etkinlik === secili; });
+    if (eslesen.length) {
+      hepsi.forEach(function (f) {
+        if (f.dataset.etkinlik !== secili) f.style.display = 'none';
+      });
+      var bl = eslesen[0].querySelector('figcaption');
+      document.getElementById('filtre-ad').textContent = bl ? bl.textContent : secili;
+      document.getElementById('filtre-sayi').textContent = eslesen.length + ' fotoğraf';
+      document.getElementById('galeri-filtre').hidden = false;
+    }
+  }
+
+  /* Büyütme yalnızca görünen kareler arasında gezinir */
+  var fotolar = hepsi
+    .filter(function (f) { return f.style.display !== 'none'; })
+    .map(function (f) { return f.querySelector('img'); });
   var sira = 0;
   if (!kutu || !fotolar.length) return;
 
