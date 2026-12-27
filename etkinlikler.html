@@ -83,6 +83,14 @@
   overflow: hidden;
   background: #0b1310;
 }
+/* Alt kenarda sayfanın zeminine karışan geçiş: slaytla arşiv arasındaki
+   sert çizgi kötü duruyordu. */
+.kapak-slayt::before {
+  content: ''; position: absolute; z-index: 2;
+  left: 0; right: 0; bottom: 0; height: 190px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(26,34,33,0) 0%, rgba(26,34,33,0.55) 56%, #1a2221 100%);
+}
 /* Kenarlara doğru karartma: slaytlara derinlik verir */
 .kapak-slayt::after {
   content: ''; position: absolute; inset: 0; z-index: 1;
@@ -104,8 +112,8 @@
 .slayt-ivme {
   color: #eafff7;
   background:
-    radial-gradient(70% 86% at 50% 4%, rgba(32,220,178,0.22) 0%, rgba(32,220,178,0) 58%),
-    linear-gradient(158deg, #073a37 0%, #052826 46%, #03191a 100%);
+    radial-gradient(66% 82% at 50% 6%, rgba(104,208,226,0.22) 0%, rgba(104,208,226,0) 58%),
+    linear-gradient(116deg, #063638 0%, #0a505b 32%, #126881 66%, #1b7e9c 100%);
 }
 .slayt-cg {
   color: #eef6ff;
@@ -126,16 +134,16 @@
 }
 .uv-1 {
   width: 46vw; height: 46vw; left: -12%; top: -14%;
-  background: radial-gradient(circle, rgba(124,58,255,0.85) 0%, rgba(124,58,255,0) 70%);
+  background: radial-gradient(circle, rgba(32,200,190,0.8) 0%, rgba(32,200,190,0) 70%);
 }
 .uv-2 {
   width: 40vw; height: 40vw; right: -10%; top: 6%;
-  background: radial-gradient(circle, rgba(34,230,200,0.7) 0%, rgba(34,230,200,0) 70%);
+  background: radial-gradient(circle, rgba(92,196,230,0.78) 0%, rgba(92,196,230,0) 70%);
   animation-delay: -5s;
 }
 .uv-3 {
   width: 52vw; height: 38vw; left: 28%; bottom: -22%;
-  background: radial-gradient(circle, rgba(72,86,255,0.6) 0%, rgba(72,86,255,0) 70%);
+  background: radial-gradient(circle, rgba(46,140,186,0.7) 0%, rgba(46,140,186,0) 70%);
   animation-delay: -9s;
 }
 @keyframes uv-sal {
@@ -146,11 +154,11 @@
 .izgara {
   position: absolute; inset: 0;
   background-image:
-    linear-gradient(rgba(150,255,230,0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(150,255,230,0.07) 1px, transparent 1px);
+    linear-gradient(rgba(186,248,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(186,248,255,0.08) 1px, transparent 1px);
   background-size: 68px 68px;
-  mask-image: radial-gradient(78% 72% at 50% 44%, #000 0%, transparent 76%);
-  -webkit-mask-image: radial-gradient(78% 72% at 50% 44%, #000 0%, transparent 76%);
+  mask-image: radial-gradient(74% 78% at 50% 46%, #000 0%, transparent 76%);
+  -webkit-mask-image: radial-gradient(74% 78% at 50% 46%, #000 0%, transparent 76%);
 }
 /* Yüzeyde yavaşça geçen ışık şeridi */
 .tarama {
@@ -165,33 +173,39 @@
 }
 
 /* ── ÇG: zirve sitesinin kapak fidanı, ortalanmış ── */
+/* Fidan sağda; yazı bloğu 540px ile sınırlı olduğu için üstüne binmiyor */
 .cg-fidan {
   position: absolute;
-  left: 50%; bottom: 0;
-  transform: translateX(-50%);
-  height: min(92%, 880px); width: auto;
-  opacity: 0.72;
+  right: -2%; bottom: 0;
+  height: min(88%, 860px); width: auto;
+  opacity: 0.8;
 }
 
-/* Metnin arkasındaki koyu perde: motifler yazının üstüne denk geliyor */
-.slayt-arka::after {
-  content: ''; position: absolute; inset: 0;
-  background: radial-gradient(62% 58% at 50% 46%, rgba(4,14,13,0.60) 0%, rgba(4,14,13,0.26) 56%, rgba(4,14,13,0) 80%);
+/* Metnin arkasındaki koyu perde: yazı hangi tarafta ise oradan geliyor */
+.slayt-arka::after { content: ''; position: absolute; inset: 0; }
+.slayt-ivme .slayt-arka::after {
+  background: radial-gradient(64% 60% at 50% 46%, rgba(3,26,30,0.66) 0%, rgba(3,26,30,0.3) 56%, rgba(3,26,30,0) 80%);
+}
+.slayt-cg .slayt-arka::after {
+  background: linear-gradient(97deg, rgba(4,14,13,0.62) 0%, rgba(4,14,13,0.34) 42%, rgba(4,14,13,0) 70%);
 }
 
 /* ── ORTAK YAZI DÜZENİ ── */
+/* .slayt esnek kutu olduğu için .slayt-ic içeriği kadar daralıyor ve sola
+   oturmuyordu; width:100% ile slaytın tamamını kaplıyor, hizayı container
+   veriyor. */
 .slayt-ic {
   position: relative; z-index: 2;
-  max-width: 900px; margin-inline: auto;
+  width: 100%;
   padding-top: 132px; padding-bottom: 136px;
-  text-align: center;
 }
-.slayt-ust {
-  font-family: 'Inter', sans-serif;
-  font-size: 11.5px; font-weight: 700;
-  letter-spacing: 3.4px; text-transform: uppercase;
-  opacity: 0.62; margin-bottom: 20px;
-}
+/* ÇG: yazı solda, genişliği sınırlı ki sağdaki fidanla çakışmasın */
+.slayt-cg .slayt-ic { text-align: left; }
+.slayt-cg .slayt-ic > * { max-width: 520px; }
+/* İVME: ortalanmış */
+.slayt-ivme .slayt-ic { text-align: center; }
+.slayt-ivme .slayt-ic > * { max-width: 640px; margin-inline: auto; }
+.slayt-ivme .logo-kutu { margin-inline: auto; }
 /* Zirve sitesinin kapak başlığıyla aynı ölçek */
 .slayt-ad {
   font-family: 'Outfit', sans-serif;
@@ -202,23 +216,68 @@
 }
 .slayt-ad span { display: block; }
 /* İVME'nin kendi logosu başlığın yerine geçiyor */
-.slayt-logo { position: relative; display: block; margin-bottom: 30px; }
-.slayt-logo img {
+/* Logo kutusu görselin tam ölçüsünde; güneş ve priz efektleri bu kutuya
+   yüzdeyle oturuyor (güneş sol üstte, priz kafası sağ altta). */
+.slayt-logo { margin-bottom: 30px; max-width: none; }
+.logo-kutu { position: relative; display: block; width: min(100%, 420px); }
+.logo-kutu > img:first-of-type {
   position: relative; z-index: 2;
-  width: min(62%, 430px); height: auto; margin-inline: auto; display: block;
-  filter: drop-shadow(0 0 26px rgba(150,255,230,0.45))
-          drop-shadow(0 0 70px rgba(124,92,255,0.35));
+  width: 100%; height: auto; display: block;
+  filter: drop-shadow(0 0 24px rgba(186,248,255,0.45))
+          drop-shadow(0 0 68px rgba(60,170,205,0.35));
 }
 .logo-hale {
   position: absolute; z-index: 1;
   left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: min(86%, 620px); aspect-ratio: 1.9 / 1;
-  background: radial-gradient(ellipse, rgba(120,255,224,0.46) 0%, rgba(120,255,224,0) 68%);
+  width: 124%; aspect-ratio: 1.9 / 1;
+  background: radial-gradient(ellipse, rgba(168,240,255,0.42) 0%, rgba(168,240,255,0) 68%);
   animation: hale-nefes 6.5s ease-in-out infinite;
 }
 @keyframes hale-nefes {
-  0%, 100% { opacity: 0.62; transform: translate(-50%, -50%) scale(1); }
-  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.12); }
+  0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.1); }
+}
+/* Güneş: logodan kırpılıp kehribara boyanmış kopya, aynı hizada bindiriliyor.
+   Logonun kendisine dokunulmuyor; kopya bir anda yanıp sönüyor. */
+.gunes-sari {
+  position: absolute; z-index: 3;
+  left: 0; top: 0; width: 12.47%; height: auto;
+  opacity: 0; pointer-events: none;
+  animation: gunes-yan 8s ease-in-out infinite;
+}
+@keyframes gunes-yan {
+  0%, 58%  { opacity: 0; filter: none; }
+  60%      { opacity: 1; filter: drop-shadow(0 0 14px rgba(255,198,46,0.95)); }
+  70%      { opacity: 1; filter: drop-shadow(0 0 26px rgba(255,198,46,0.8)); }
+  88%, 100%{ opacity: 0; filter: none; }
+}
+/* Priz kafasının üstünde kısa kıvılcım çakması */
+.kivilcim {
+  position: absolute; z-index: 3;
+  left: 92.84%; top: 56.59%; width: 7.16%; height: 41.62%;
+  pointer-events: none;
+}
+.kivilcim::before, .kivilcim::after {
+  content: ''; position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(226,255,255,0.95) 0%, rgba(126,220,255,0.55) 36%, rgba(126,220,255,0) 72%);
+  opacity: 0;
+}
+.kivilcim::before {
+  left: -56%; top: 10%; width: 150%; aspect-ratio: 1;
+  animation: cizz 8s linear infinite;
+}
+.kivilcim::after {
+  left: -14%; top: 46%; width: 100%; aspect-ratio: 1;
+  animation: cizz 8s linear infinite; animation-delay: 0.12s;
+}
+@keyframes cizz {
+  0%, 29.5%          { opacity: 0; transform: scale(0.8); }
+  30%                { opacity: 1; transform: scale(1.15); }
+  31%                { opacity: 0; transform: scale(0.9); }
+  32.5%              { opacity: 0.9; transform: scale(1); }
+  33.5%              { opacity: 0; transform: scale(0.85); }
+  35%                { opacity: 0.7; transform: scale(1.25); }
+  37%, 100%          { opacity: 0; transform: scale(0.8); }
 }
 /* Zirve sitesindeki "kapak-alt": mekân satırı, altında vurgulu tarih */
 .slayt-alt {
@@ -228,7 +287,7 @@
   margin: 0 0 20px;
 }
 .slayt-alt b {
-  display: block; margin-top: 6px;
+  display: block;
   color: var(--accent); font-weight: 800;
   font-size: clamp(1.3rem, 2.4vw, 1.95rem);
 }
@@ -240,9 +299,10 @@
 }
 .slayt-aciklama {
   font-size: clamp(15px, 1.3vw, 17.5px);
-  line-height: 1.8; max-width: 56ch;
-  margin: 0 auto; opacity: 0.85;
+  line-height: 1.75; opacity: 0.85;
 }
+.slayt-cg .slayt-aciklama { max-width: min(498px, 48ch); }
+.slayt-ivme .slayt-aciklama { max-width: min(600px, 54ch); }
 .slayt-durum {
   display: inline-block; margin: 26px 0 0;
   padding: 11px 20px; border-radius: 9px;
@@ -311,24 +371,35 @@ a.slayt-dugme, a.slayt-dugme:visited, a.slayt-dugme:hover { color: #12241a; }
 .slayt-nokta[aria-selected="true"].sayan::after { animation: nokta-dol 10s linear both; }
 @keyframes nokta-dol { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-@media (max-width: 860px) {
-  .cg-fidan { height: 62%; opacity: 0.4; }
+/* Dar ekranda fidan yazının arkasına düşüyor: küçülüp sönükleşiyor */
+@media (max-width: 980px) {
+  .cg-fidan { right: -14%; height: 58%; opacity: 0.42; }
   .uv { filter: blur(52px); }
-  .slayt-ic { padding-top: 116px; padding-bottom: 124px; }
-  .slayt-logo img { width: min(78%, 330px); }
+  .slayt-ic { padding-top: 118px; padding-bottom: 126px; }
+  .slayt-cg .slayt-ic > *, .slayt-ivme .slayt-ic > * { max-width: 100%; }
+  .logo-kutu { width: min(100%, 340px); }
+  .slayt-aciklama { max-width: 52ch; }
 }
 @media (max-width: 560px) {
   .slayt-kontrol { bottom: 28px; gap: 14px; }
   .slayt-ok { width: 38px; height: 38px; font-size: 21px; }
   .slayt-nokta { width: 32px; }
   .slayt-aciklama { line-height: 1.72; }
+  .cg-fidan { right: -24%; height: 46%; opacity: 0.32; }
+  .logo-kutu { width: min(100%, 280px); }
+  .kapak-slayt::before { height: 150px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .slayt-ray { transition: none; }
-  .uv, .tarama, .logo-hale, .slayt.gorunur .slayt-ic > * { animation: none; }
+  .uv, .tarama, .logo-hale, .gunes-sari, .kivilcim::before, .kivilcim::after,
+  .slayt.gorunur .slayt-ic > * { animation: none; }
+  .gunes-sari { opacity: 0; }
   .slayt-ic > * { opacity: 1; transform: none; }
   .slayt-nokta[aria-selected="true"].sayan::after { animation: none; }
 }
+
+/* Slayttan inen geçişin bitmesi için başlığa nefes payı */
+.arsiv-baslik { margin-top: 34px; }
 
 /* ── SATIR İÇİ KARE ŞERİDİ ──
    Fare satırın üzerine gelince (dokunmatikte dokununca) o etkinliğin
@@ -520,12 +591,15 @@ a.slayt-dugme, a.slayt-dugme:visited, a.slayt-dugme:hover { color: #12241a; }
         <span class="tarama"></span>
       </div>
       <div class="container slayt-ic">
-        <p class="slayt-ust">Yaklaşan etkinlik</p>
         <h1 class="slayt-ad slayt-logo">
-          <span class="logo-hale" aria-hidden="true"></span>
-          <img src="ivme-logo.png" alt="İVME">
+          <span class="logo-kutu">
+            <span class="logo-hale" aria-hidden="true"></span>
+            <img src="ivme-logo.png" alt="İVME" width="810" height="334">
+            <img class="gunes-sari" src="ivme-gunes-sari.png" alt="" aria-hidden="true" width="101" height="100">
+            <span class="kivilcim" aria-hidden="true"></span>
+          </span>
         </h1>
-        <p class="slayt-alt">Enerji ve yeşil teknoloji buluşması <b>Şubat 2027</b></p>
+        <p class="slayt-alt"><b>Şubat 2027</b></p>
         <p class="slayt-yer">ODTÜ Kültür ve Kongre Merkezi &middot; A Salonu</p>
         <p class="slayt-aciklama">Enerji, ulaşım ve yeşil teknolojinin kesiştiği noktaya odaklanan etkinliğimiz. Elektrikli mobiliteden yenilenebilir enerjiye uzanan dönüşümü, sektörün içinden isimlerle konuşuyoruz.</p>
         <p class="slayt-durum">Program ve başvuru detayları yakında duyurulacak</p>
@@ -538,7 +612,6 @@ a.slayt-dugme, a.slayt-dugme:visited, a.slayt-dugme:hover { color: #12241a; }
         <img class="cg-fidan" src="cg-fidan.svg" alt="" width="900" height="1000" decoding="async">
       </div>
       <div class="container slayt-ic">
-        <p class="slayt-ust">Yaklaşan etkinlik</p>
         <h1 class="slayt-ad"><span>Çevrenin</span><span>Geleceği</span></h1>
         <p class="slayt-alt">2. Çevrenin Geleceği Zirvesi <b>Mayıs 2027</b></p>
         <p class="slayt-yer">ODTÜ Kültür ve Kongre Merkezi &middot; Kemal Kurdaş Ana Salonu</p>
@@ -563,7 +636,7 @@ a.slayt-dugme, a.slayt-dugme:visited, a.slayt-dugme:hover { color: #12241a; }
   <div class="container">
 
     <!-- GEÇMİŞ ETKİNLİKLER -->
-    <p class="bolum-baslik">Arşiv</p>
+    <p class="bolum-baslik arsiv-baslik">Arşiv</p>
     <div class="gecmis-liste">
 
       <article class="gecmis-satir" data-kareler="yep" tabindex="0">
