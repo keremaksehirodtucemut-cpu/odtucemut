@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 
@@ -55,12 +55,21 @@
    çünkü hemen altında iki büyük kart var ve üst boşluk fazla geliyordu. */
 .page-hero { padding-top: 150px; padding-bottom: 50px; }
 
-/* ── BÖLÜM BAŞLIKLARI ── */
+/* ── BÖLÜM BAŞLIKLARI ──
+   Space Grotesk, Neue Montreal'in ücretsiz ve en yakın muadili (Google Fonts).
+   Lisanslı Neue Montreal dosyaları gelirse @font-face ile burası değiştirilir. */
 .bolum-baslik {
-  font-family: 'Inter', sans-serif;
-  font-size: 11px; font-weight: 700; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--accent);
-  opacity: 0.7; margin-bottom: 22px;
+  font-family: 'Space Grotesk', 'Outfit', sans-serif;
+  font-size: 22px; font-weight: 500;
+  letter-spacing: -0.01em; text-transform: none;
+  color: var(--text-main);
+  opacity: 1; margin-bottom: 26px;
+  display: flex; align-items: center; gap: 16px;
+}
+/* Başlığın sağına uzanan ince çizgi: etiketi sayfaya bağlıyor */
+.bolum-baslik::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(187,247,208,0.35), transparent);
 }
 
 /* ── YAKLAŞAN ETKİNLİKLER ── */
@@ -70,16 +79,17 @@
   gap: 24px; margin-bottom: 86px;
 }
 .yaklasan-kart {
-  background: var(--card-bg);
-  border: 1px solid rgba(187, 247, 208, 0.22);
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(187, 247, 208, 0.34);
   border-radius: 20px; overflow: hidden;
   display: flex; flex-direction: column;
+  box-shadow: 0 14px 38px rgba(0,0,0,0.30);
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .yaklasan-kart:hover {
-  transform: translateY(-4px);
-  border-color: rgba(187, 247, 208, 0.45);
-  box-shadow: 0 24px 54px rgba(0,0,0,0.42);
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 0 28px 62px rgba(0,0,0,0.5), 0 0 0 1px rgba(187,247,208,0.18);
 }
 /* Logo paneli: afiş kırpmak yerine markanın kendi logosu ortalanıyor,
    böylece hiçbir görsel kesilmiyor. */
@@ -92,8 +102,9 @@
   max-width: 72%; max-height: 100%;
   width: auto; height: auto; object-fit: contain;
 }
-.logo-ivme { background: linear-gradient(145deg, rgba(42,122,120,0.42) 0%, rgba(42,122,120,0.10) 100%); }
-.logo-cg   { background: linear-gradient(145deg, rgba(56,88,142,0.46) 0%, rgba(48,152,142,0.18) 100%); }
+/* Paneller soluk kalmıştı; markaların kendi renkleri tam doygunlukta veriliyor */
+.logo-ivme { background: linear-gradient(142deg, #2d8a85 0%, #1c5b58 55%, #123b39 100%); }
+.logo-cg   { background: linear-gradient(142deg, #3a5a93 0%, #2f7b8c 52%, #2a9b8f 100%); }
 .logo-ivme img { max-width: 56%; }
 
 .yaklasan-govde { padding: 28px 30px 30px; flex: 1; display: flex; flex-direction: column; }
@@ -101,16 +112,19 @@
   font-family: 'Inter', sans-serif;
   font-size: 12px; font-weight: 700; letter-spacing: 2px;
   text-transform: uppercase; color: var(--accent);
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
 .yaklasan-govde h2 {
   font-family: 'Outfit', sans-serif;
-  font-size: 25px; font-weight: 700; line-height: 1.2;
-  margin-bottom: 10px; color: var(--text-main);
+  font-size: 26px; font-weight: 700; line-height: 1.2;
+  margin-bottom: 16px; color: var(--text-main);
 }
+/* Mekân satırı hem başlıktan hem açıklamadan ayrılsın; ikisine de yapışıyordu */
 .yaklasan-yer {
-  font-size: 14px; color: var(--text-muted);
-  font-weight: 500; margin-bottom: 14px;
+  font-size: 13.5px; color: var(--text-main);
+  font-weight: 500; line-height: 1.6;
+  opacity: 0.88; margin-bottom: 20px;
+  padding-left: 13px; border-left: 2px solid rgba(187,247,208,0.45);
 }
 .yaklasan-govde p { margin: 0; }
 /* flex:1 yalnızca açıklamada olmalı; tüm <p>'lere verilince tarih satırı da
@@ -137,9 +151,10 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
 /* ── GEÇMİŞ ETKİNLİKLER (haber listesi düzeni) ── */
 .gecmis-liste { border-top: 1px solid var(--card-border); }
 .gecmis-satir {
-  display: grid; grid-template-columns: 104px 1fr;
-  gap: 26px; align-items: start;
-  padding: 24px 16px 24px 0;
+  display: grid; grid-template-columns: 152px 1fr;
+  /* Görsel büyüyünce kısa metinlerin altında boşluk kalıyordu; dikeyde ortalanıyor */
+  gap: 32px; align-items: center;
+  padding: 28px 16px 28px 0;
   border-bottom: 1px solid var(--card-border);
   transition: background 0.25s ease, padding-left 0.25s ease;
 }
@@ -180,7 +195,7 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
 @media (max-width: 560px) {
   .page-hero { padding-top: 130px; padding-bottom: 40px; }
   .page-hero p { font-size: 15px; line-height: 1.7; }
-  .gecmis-satir { grid-template-columns: 78px 1fr; gap: 18px; padding: 20px 0; }
+  .gecmis-satir { grid-template-columns: 96px 1fr; gap: 18px; padding: 20px 0; }
   .gecmis-metin h3 { font-size: 17px; }
   .gecmis-metin p { font-size: 13.5px; }
   .yaklasan-govde { padding: 24px 22px 26px; }
@@ -246,6 +261,7 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
         <div class="yaklasan-govde">
           <p class="yaklasan-tarih">Şubat 2027</p>
           <h2>İVME</h2>
+          <p class="yaklasan-yer">ODTÜ Kültür ve Kongre Merkezi &middot; A Salonu</p>
           <p class="yaklasan-aciklama">Enerji, ulaşım ve yeşil teknolojinin kesiştiği noktaya odaklanan etkinliğimiz.
              Elektrikli mobiliteden yenilenebilir enerjiye uzanan dönüşümü, sektörün içinden
              isimlerle konuşuyoruz. Program ve başvuru detayları yakında duyurulacak.</p>
