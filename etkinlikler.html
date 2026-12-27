@@ -102,19 +102,31 @@
   max-width: 72%; max-height: 100%;
   width: auto; height: auto; object-fit: contain;
 }
-/* Paneller soluk kalmıştı; markaların kendi renkleri tam doygunlukta veriliyor */
-.logo-ivme { background: linear-gradient(142deg, #2d8a85 0%, #1c5b58 55%, #123b39 100%); }
-.logo-cg   { background: linear-gradient(142deg, #3a5a93 0%, #2f7b8c 52%, #2a9b8f 100%); }
+/* Paneller koyu zeminde sönük kalıyordu. Renkler aydınlatıldı ve üstten
+   gelen beyaz ışık katmanıyla parlaklık verildi; beyaz logolar bu ara
+   tonlarda hâlâ net okunuyor. */
+.logo-ivme {
+  background:
+    radial-gradient(125% 150% at 50% 8%, rgba(255,255,255,0.30) 0%, rgba(255,255,255,0) 58%),
+    linear-gradient(142deg, #1ccfa6 0%, #11998e 46%, #0b6e68 100%);
+}
+.logo-cg {
+  background:
+    radial-gradient(125% 150% at 50% 8%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 58%),
+    linear-gradient(142deg, #4a87e8 0%, #2e9ecb 48%, #18b9a8 100%);
+}
 .logo-ivme img { max-width: 56%; }
 
 .yaklasan-govde { padding: 28px 30px 30px; flex: 1; display: flex; flex-direction: column; }
 /* Üst satır: etkinlik adı solda, tarih ve mekân sağ üstte küçük punto.
    Alt alta dizilince ad, tarih ve mekân birbirine yapışmış görünüyordu. */
 .yaklasan-ust {
-  display: flex; align-items: flex-start; justify-content: space-between;
-  gap: 26px; margin-bottom: 20px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgba(255,255,255,0.10);
+  /* Taban çizgisi hizası: etkinlik adının ilk satırı ile tarih aynı
+     çizgiye oturuyor. Altta tam genişlik bir ayraç varken iki blok farklı
+     yükseklikte olduğu için boşluklar iki yanda eşit çıkmıyordu; ayraç
+     kaldırılıp hizayı bu ortak taban çizgisi veriyor. */
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 26px; margin-bottom: 22px;
 }
 .yaklasan-ust h2 {
   font-family: 'Outfit', sans-serif;
@@ -127,7 +139,6 @@
      tarayıcı kendiliğinden bölünce "Kemal Kurdaş Ana Salonu" dörde
      ayrılıyordu. Yer dar kaldığında alttaki sorgu meta'yı alt satıra alır. */
   text-align: right; flex: 0 0 auto; white-space: nowrap;
-  padding-top: 4px;
 }
 .yaklasan-tarih {
   font-family: 'Inter', sans-serif;
@@ -159,6 +170,90 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
 .yaklasan-link span { transition: transform 0.25s ease; }
 .yaklasan-link:hover { background: #fff; transform: translateY(-2px); }
 .yaklasan-link:hover span { transform: translateX(4px); }
+
+/* ── SATIR İÇİ KARE ŞERİDİ ──
+   Fare satırın üzerine gelince (dokunmatikte dokununca) o etkinliğin
+   fotoğrafları satırın altında açılıyor; galeri sayfasına gitmeye gerek yok.
+   Kareler ilk açılışta oluşturuluyor, böylece sayfa 42 görselle yüklenmiyor. */
+.kare-ipucu {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 12px !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.4px;
+  color: var(--text-muted); opacity: 0.75;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+.kare-ipucu::after {
+  content: '▾'; font-size: 10px;
+  transition: transform 0.3s ease;
+}
+.gecmis-satir[data-kareler]:hover .kare-ipucu,
+.gecmis-satir.acik .kare-ipucu { color: var(--accent); opacity: 1; }
+.gecmis-satir.acik .kare-ipucu::after { transform: rotate(180deg); }
+
+.satir-kareler {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+  max-height: 0; opacity: 0; overflow: hidden;
+  transition: max-height 0.45s ease, opacity 0.3s ease, margin-top 0.45s ease;
+}
+.gecmis-satir.acik .satir-kareler { opacity: 1; margin-top: 20px; }
+.satir-kare {
+  aspect-ratio: 1; border-radius: 9px; overflow: hidden;
+  background: #0d1512; cursor: zoom-in;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.satir-kare img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.35s ease;
+}
+.satir-kare:hover img { transform: scale(1.08); }
+@media (max-width: 560px) {
+  .satir-kareler { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .satir-kareler { transition: none; }
+}
+
+/* ── BÜYÜTME PENCERESİ ── */
+.lightbox {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(10, 14, 13, 0.94);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 20px;
+}
+.lightbox[hidden] { display: none; }
+.lightbox img {
+  max-width: 100%; max-height: 100%;
+  border-radius: 10px; object-fit: contain;
+}
+.lightbox-kapat {
+  position: absolute; top: 20px; right: 20px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; font-size: 26px; line-height: 1; cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.lightbox-kapat:hover { background: var(--accent); color: #12241a; border-color: var(--accent); }
+.lightbox-ok {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; font-size: 28px; line-height: 1; cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.lightbox-ok:hover { background: var(--accent); color: #12241a; border-color: var(--accent); }
+.lightbox-onceki { left: 20px; }
+.lightbox-sonraki { right: 20px; }
+@media (max-width: 560px) {
+  .lightbox { padding: 16px; }
+  .lightbox-ok { width: 40px; height: 40px; font-size: 24px; }
+  .lightbox-onceki { left: 8px; }
+  .lightbox-sonraki { right: 8px; }
+}
 
 /* ── GEÇMİŞ ETKİNLİKLER (haber listesi düzeni) ── */
 .gecmis-liste { border-top: 1px solid var(--card-border); }
@@ -207,11 +302,8 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
 /* Kart iki sütunken (861px üstü) gövde ~360px'e kadar düşüyor; tarih ve
    mekân sağda durmaya yer bulamıyor. 1150px altında başlığın altına iner. */
 @media (max-width: 1150px) {
-  .yaklasan-ust {
-    flex-direction: column; gap: 10px;
-    padding-bottom: 15px; margin-bottom: 18px;
-  }
-  .yaklasan-meta { text-align: left; white-space: normal; padding-top: 0; }
+  .yaklasan-ust { flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .yaklasan-meta { text-align: left; white-space: normal; }
 }
 
 @media (max-width: 560px) {
@@ -321,54 +413,64 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
     <p class="bolum-baslik">Arşiv</p>
     <div class="gecmis-liste">
 
-      <article class="gecmis-satir">
+      <article class="gecmis-satir" data-kareler="yep" tabindex="0">
         <div class="gecmis-gorsel">
           <img src="yep.jpg" alt="Yeşil Perspektif afişi" loading="lazy">
         </div>
         <div class="gecmis-metin">
           <h3>Yeşil Perspektif (YEP)</h3>
-          <p>Sürdürülebilirliğe farklı disiplinlerin penceresinden bakan konuşma serimiz. 6 Aralık 2026'da ODTÜ KKM A Salonu'nda alanında deneyimli konuklarımızı ağırladık. Etkinlikten kareler <a href="/galeri?e=yep">galeri sayfamızda</a>.</p>
+          <p>Sürdürülebilirliğe farklı disiplinlerin penceresinden bakan konuşma serimiz. 6 Aralık 2026'da ODTÜ KKM A Salonu'nda alanında deneyimli konuklarımızı ağırladık.</p>
+          <p class="kare-ipucu">6 fotoğraf</p>
         </div>
+        <div class="satir-kareler"></div>
       </article>
 
-      <article class="gecmis-satir">
+      <article class="gecmis-satir" data-kareler="sandvic" tabindex="0">
         <div class="gecmis-gorsel">
           <img src="sandvic.jpg" alt="Sandviç Workshop afişi" loading="lazy">
         </div>
         <div class="gecmis-metin">
           <h3>Sandviç Workshop</h3>
-          <p>Bir sandviççinin mutfağında geçen atölye. 20 Kasım'da şefin anlatımıyla malzeme seçimini, dengeyi ve sunumu konuştuk; herkes kendi sandviçini hazırladı. Etkinlikten kareler <a href="/galeri?e=sandvic">galeri sayfamızda</a>.</p>
+          <p>Bir sandviççinin mutfağında geçen atölye. 20 Kasım'da şefin anlatımıyla malzeme seçimini, dengeyi ve sunumu konuştuk; herkes kendi sandviçini hazırladı.</p>
+          <p class="kare-ipucu">6 fotoğraf</p>
         </div>
+        <div class="satir-kareler"></div>
       </article>
 
-      <article class="gecmis-satir">
+      <article class="gecmis-satir" data-kareler="teknikgezi" tabindex="0">
         <div class="gecmis-gorsel">
           <img src="teknikgezi.jpg" alt="Teknik Gezi afişi" loading="lazy">
         </div>
         <div class="gecmis-metin">
           <h3>Teknik Gezi</h3>
-          <p>4 Kasım'da Ankara Merkezi Atıksu Arıtma Tesisi'ni gezdik. Ön arıtmadan çamur işlemeye kadar süreci tesis mühendisleriyle sahada adım adım izledik; derste gördüğümüz ünitelerin gerçek ölçeğini yerinde gördük. Etkinlikten kareler <a href="/galeri?e=teknikgezi">galeri sayfamızda</a>.</p>
+          <p>4 Kasım'da Ankara Merkezi Atıksu Arıtma Tesisi'ni gezdik. Ön arıtmadan çamur işlemeye kadar süreci tesis mühendisleriyle sahada adım adım izledik; derste gördüğümüz ünitelerin gerçek ölçeğini yerinde gördük.</p>
+          <p class="kare-ipucu">9 fotoğraf</p>
         </div>
+        <div class="satir-kareler"></div>
       </article>
 
-      <article class="gecmis-satir">
+      <article class="gecmis-satir" data-kareler="ecoquest" tabindex="0">
         <div class="gecmis-gorsel">
           <img src="ecoquest.jpg" alt="EcoQuest afişi" loading="lazy">
         </div>
         <div class="gecmis-metin">
           <h3>EcoQuest</h3>
-          <p>Üyelerimizin kaynaşması için kurguladığımız takım oyunu. Stadyuma yayılan görevleri çözerken hem yarışıyor hem tanışıyorsunuz. Etkinlikten kareler <a href="/galeri?e=ecoquest">galeri sayfamızda</a>.</p>
+          <p>Üyelerimizin kaynaşması için kurguladığımız takım oyunu. Stadyuma yayılan görevleri çözerken hem yarışıyor hem tanışıyorsunuz.</p>
+          <p class="kare-ipucu">10 fotoğraf</p>
         </div>
+        <div class="satir-kareler"></div>
       </article>
 
-      <article class="gecmis-satir">
+      <article class="gecmis-satir" data-kareler="tanisma" tabindex="0">
         <div class="gecmis-gorsel">
           <img src="tanisma.jpg" alt="Tanışma Toplantısı" loading="lazy">
         </div>
         <div class="gecmis-metin">
           <h3>Tanışma Toplantısı</h3>
-          <p>Dönemin ilk buluşması. Topluluğu, komiteleri ve yıl boyunca yapacaklarımızı anlatıyoruz; merak ettiklerinizi soruyor, topluluğumuzla tanışıyorsunuz. Etkinlikten kareler <a href="/galeri?e=tanisma">galeri sayfamızda</a>.</p>
+          <p>Dönemin ilk buluşması. Topluluğu, komiteleri ve yıl boyunca yapacaklarımızı anlatıyoruz; merak ettiklerinizi soruyor, topluluğumuzla tanışıyorsunuz.</p>
+          <p class="kare-ipucu">2 fotoğraf</p>
         </div>
+        <div class="satir-kareler"></div>
       </article>
 
       <article class="gecmis-satir">
@@ -381,14 +483,16 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
         </div>
       </article>
 
-      <article class="gecmis-satir">
+      <article class="gecmis-satir" data-kareler="seramik" tabindex="0">
         <div class="gecmis-gorsel">
           <img src="seramik.jpeg" alt="Sürdürülebilirlik Sanat Etkinlikleri" loading="lazy">
         </div>
         <div class="gecmis-metin">
           <h3>Sürdürülebilirlik Sanat Etkinlikleri</h3>
           <p>Sürdürülebilirlik ilkelerini yaratıcılıkla harmanlayan atölye serisi. Seramik ve boyama atölyelerinde doğal materyallerle üretim süreçlerini deneyimledik.</p>
+          <p class="kare-ipucu">6 fotoğraf</p>
         </div>
+        <div class="satir-kareler"></div>
       </article>
 
       <article class="gecmis-satir">
@@ -411,14 +515,16 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
         </div>
       </article>
 
-      <article class="gecmis-satir">
+      <article class="gecmis-satir" data-kareler="enves" tabindex="0">
         <div class="gecmis-gorsel">
           <img src="enves.jpg" alt="Enves Meet-Up" loading="lazy">
         </div>
         <div class="gecmis-metin">
           <h3>Enves Meet-Up</h3>
-          <p>Üyelerimizin bir araya gelip kaynaştığı sosyal buluşma. İnteraktif oyunlar ve karaoke ile hem enerjimizi yeniliyor hem de topluluk içi bağı güçlendiriyoruz. Etkinlikten kareler <a href="/galeri?e=enves">galeri sayfamızda</a>.</p>
+          <p>Üyelerimizin bir araya gelip kaynaştığı sosyal buluşma. İnteraktif oyunlar ve karaoke ile hem enerjimizi yeniliyor hem de topluluk içi bağı güçlendiriyoruz.</p>
+          <p class="kare-ipucu">3 fotoğraf</p>
         </div>
+        <div class="satir-kareler"></div>
       </article>
 
       <article class="gecmis-satir">
@@ -495,5 +601,126 @@ a.yaklasan-link, a.yaklasan-link:visited, a.yaklasan-link:hover { color: #12241a
 </footer>
 
 <script src="script.js"></script>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-kapat" id="lb-kapat" aria-label="Kapat">&times;</button>
+  <button class="lightbox-ok lightbox-onceki" id="lb-onceki" aria-label="Önceki">&#8249;</button>
+  <img id="lb-gorsel" alt="">
+  <button class="lightbox-ok lightbox-sonraki" id="lb-sonraki" aria-label="Sonraki">&#8250;</button>
+</div>
+
+<script>
+/* Arşiv satırının üzerine gelince o etkinliğin kareleri altında açılır;
+   bir kareye tıklayınca tam ekran büyür, oklarla gezinir. */
+(function () {
+  var KARELER = {"yep": ["yep-1.jpg", "yep-2.jpg", "yep-3.jpg", "yep-4.jpg", "yep-5.jpg", "yep-6.jpg"], "sandvic": ["sandvic-1.jpg", "sandvic-2.jpg", "sandvic-3.jpg", "sandvic-4.jpg", "sandvic-5.jpg", "sandvic-6.jpg"], "teknikgezi": ["teknikgezi-1.jpg", "teknikgezi-2.jpg", "teknikgezi-3.jpg", "teknikgezi-4.jpg", "teknikgezi-5.jpg", "teknikgezi-6.jpg", "teknikgezi-7.jpg", "teknikgezi-8.jpg", "teknikgezi-9.jpg"], "ecoquest": ["ecoquest-1.jpg", "ecoquest-2.jpg", "ecoquest-3.jpg", "ecoquest-4.jpg", "ecoquest-5.jpg", "ecoquest-6.jpg", "ecoquest-7.jpg", "ecoquest-8.jpg", "ecoquest-9.jpg", "ecoquest-10.jpg"], "tanisma": ["tanisma-1.jpg", "tanisma-2.jpg"], "seramik": ["seramik-1.jpg", "seramik-2.jpg", "seramik-3.jpg", "seramik-4.jpg", "seramik-5.jpg", "seramik-6.jpg"], "enves": ["enves-1.jpg", "enves-2.jpg", "enves-3.jpg"]};
+  var ADLAR = {"yep": "Yeşil Perspektif", "sandvic": "Sandviç Workshop", "teknikgezi": "Teknik Gezi", "ecoquest": "EcoQuest", "tanisma": "Tanışma Toplantısı", "seramik": "Sürdürülebilirlik Sanat Etkinlikleri", "enves": "ENVES Meet-up"};
+
+  var kutu = document.getElementById('lightbox');
+  var gorsel = document.getElementById('lb-gorsel');
+  var liste = [], sira = 0;
+
+  function buyut(kaynaklar, i) {
+    liste = kaynaklar; sira = (i + liste.length) % liste.length;
+    gorsel.src = liste[sira].src; gorsel.alt = liste[sira].alt;
+    kutu.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function gez(adim) {
+    if (!liste.length) return;
+    sira = (sira + adim + liste.length) % liste.length;
+    gorsel.src = liste[sira].src; gorsel.alt = liste[sira].alt;
+  }
+  function kapat() { kutu.hidden = true; document.body.style.overflow = ''; }
+
+  document.getElementById('lb-kapat').addEventListener('click', kapat);
+  document.getElementById('lb-onceki').addEventListener('click', function (e) { e.stopPropagation(); gez(-1); });
+  document.getElementById('lb-sonraki').addEventListener('click', function (e) { e.stopPropagation(); gez(1); });
+  kutu.addEventListener('click', function (e) { if (e.target === kutu) kapat(); });
+  document.addEventListener('keydown', function (e) {
+    if (kutu.hidden) return;
+    if (e.key === 'Escape') kapat();
+    if (e.key === 'ArrowLeft') gez(-1);
+    if (e.key === 'ArrowRight') gez(1);
+  });
+
+  var fareVar = window.matchMedia('(hover: hover)').matches;
+
+  [].forEach.call(document.querySelectorAll('.gecmis-satir[data-kareler]'), function (satir) {
+    var anahtar = satir.dataset.kareler;
+    var dosyalar = KARELER[anahtar] || [];
+    var serit = satir.querySelector('.satir-kareler');
+    if (!serit || !dosyalar.length) return;
+    var kurulu = false, kaynaklar = [];
+
+    function kur() {
+      if (kurulu) return;
+      kurulu = true;
+      dosyalar.forEach(function (d, i) {
+        var kare = document.createElement('div');
+        kare.className = 'satir-kare';
+        var g = document.createElement('img');
+        g.src = 'galeri-foto/' + d;
+        g.alt = ADLAR[anahtar] + ' \u2014 fotoğraf ' + (i + 1);
+        g.loading = 'lazy'; g.decoding = 'async';
+        kare.appendChild(g);
+        kare.addEventListener('click', function (e) {
+          e.stopPropagation();
+          buyut(kaynaklar, i);
+        });
+        serit.appendChild(kare);
+        kaynaklar.push(g);
+      });
+    }
+
+    function olcu() {
+      /* Şerit kapalıyken max-height:0 olduğu için ızgara satırı da 0'a
+         iniyor ve scrollHeight 0 okunuyordu; sınır geçici kaldırılıp
+         gerçek yükseklik ölçülüyor, sonra animasyon için geri konuyor. */
+      var onceki = serit.style.maxHeight;
+      serit.style.maxHeight = 'none';
+      var h = serit.scrollHeight;
+      serit.style.maxHeight = onceki;
+      return h;
+    }
+    function ac() {
+      kur();
+      var h = olcu();
+      satir.classList.add('acik');
+      serit.style.maxHeight = h + 'px';
+    }
+    function kapa() {
+      satir.classList.remove('acik');
+      serit.style.maxHeight = '';
+    }
+
+    if (fareVar) {
+      satir.addEventListener('mouseenter', ac);
+      satir.addEventListener('mouseleave', kapa);
+    } else {
+      /* Dokunmatikte üzerine gelme yok; dokunuş açıp kapatıyor.
+         Fareli cihazda tıklama bağlanmıyor: imleç satırın üzerindeyken
+         tıklayınca şerit kapanıp açık kalması gereken yerde kayboluyordu. */
+      satir.addEventListener('click', function () {
+        satir.classList.contains('acik') ? kapa() : ac();
+      });
+    }
+    satir.addEventListener('focusin', ac);
+    satir.addEventListener('focusout', function (e) {
+      if (!satir.contains(e.relatedTarget)) kapa();
+    });
+    satir.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        satir.classList.contains('acik') ? kapa() : ac();
+      }
+    });
+    /* Açıkken pencere boyu değişirse yükseklik yeniden ölçülmeli */
+    window.addEventListener('resize', function () {
+      if (satir.classList.contains('acik')) serit.style.maxHeight = olcu() + 'px';
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
